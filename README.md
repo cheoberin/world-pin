@@ -48,6 +48,15 @@ public/
   textures/      Earth and night sky images
 ```
 
+## Running in a container
+
+```sh
+docker build -t world-pin .
+docker run --rm -p 8080:8080 world-pin
+```
+
+See [docs/deployment.md](docs/deployment.md).
+
 ## Documentation
 
 See [docs/](docs/README.md) for the architecture and translation guides.

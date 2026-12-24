@@ -12,7 +12,7 @@ Security is a priority for this project, both for users and for any server.
 
 ### Server: access, supply chain and intrusion
 
-There is no server today. Any server added later needs, from the start:
+There is no application server: nginx only serves the static files. Any application server added later needs, from the start:
 
 - Authentication and authorization checked on the server, with the least access each user or service needs.
 - Validation of every request, limits on request rate and size, and HTTPS only.
