@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import type { MouseEvent } from 'react'
 import ReactGlobe from 'react-globe.gl'
 import type { GlobeMethods } from 'react-globe.gl'
+import { createPinLabel } from '../createPinLabel.ts'
 import { createPinObject } from '../createPinObject.ts'
 import type { GlobePin } from '../createPinObject.ts'
 
@@ -45,6 +46,7 @@ export function Globe({
         backgroundColor="#000"
         objectsData={pins}
         objectThreeObject={createPinObject}
+        objectLabel={createPinLabel}
         // The pin model itself handles how deep the needle goes.
         objectAltitude={0}
         onObjectClick={(pin) => onPinClick((pin as GlobePin).id)}

@@ -13,6 +13,7 @@ export type GlobePin = {
   lat: number
   lng: number
   color: string
+  name: string
 }
 
 // Sizes are in globe units (the globe has a radius of 100).

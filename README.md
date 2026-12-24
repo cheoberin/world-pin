@@ -4,7 +4,7 @@ A 3D planet where you pin the places you have traveled to.
 
 ## Status
 
-- **Working:** a globe you can rotate and zoom, a space background, pins added by double-clicking the globe, each with a random color, a name for each pin set by clicking it, and an interface available in three languages.
+- **Working:** a globe you can rotate and zoom, a space background, pins added by double-clicking the globe, each with a random color, a name for each pin, set by clicking it and shown on hover, and an interface available in three languages.
 - **Planned:** removing and saving pins. For now, pins and their names are lost on reload.
 
 The app runs entirely on the client. There is no backend, API or account.

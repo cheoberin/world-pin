@@ -27,5 +27,4 @@ There is no server today. Any server added later needs, from the start:
 
 ## Known gaps
 
-- The globe library shows a pin's name in a hover tooltip and renders it as HTML. The library sanitizes it, which removes scripts, but markup such as images still renders. This breaks the plain text requirement.
 - No Content Security Policy is set.

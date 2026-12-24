@@ -29,6 +29,7 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 - `Globe` renders `react-globe.gl` with the Earth and night sky textures from `public/textures/`.
 - `GlobeContainer` supplies the translated accessible label and the size.
 - The globe draws the `pins` it receives and reports double-clicked positions through `onPositionDoubleClick` and clicked pins through `onPinClick`. It knows nothing about how pins are stored; `App` connects the two features.
+- `createPinLabel` builds the hover tooltip with the pin name as plain text.
 - `createPinObject` builds each pin as a 3D needle pin with Three.js. The needle is partly sunk into the globe and leans by a small angle derived from the pin id.
 - `useElementSize` tracks the container size, so the canvas resizes with the window.
 
