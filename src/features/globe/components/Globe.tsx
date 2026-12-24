@@ -2,8 +2,8 @@ import { useRef } from 'react'
 import type { MouseEvent } from 'react'
 import ReactGlobe from 'react-globe.gl'
 import type { GlobeMethods } from 'react-globe.gl'
-import { createPinElement } from '../createPinElement.ts'
-import type { GlobePin } from '../createPinElement.ts'
+import { createPinObject } from '../createPinObject.ts'
+import type { GlobePin } from '../createPinObject.ts'
 
 type Props = {
   width: number
@@ -36,8 +36,10 @@ export function Globe({ width, height, pins, onPositionDoubleClick }: Props) {
         backgroundImageUrl="/textures/night-sky.png"
         // Shown while the sky texture loads.
         backgroundColor="#000"
-        htmlElementsData={pins}
-        htmlElement={createPinElement}
+        objectsData={pins}
+        objectThreeObject={createPinObject}
+        // Puts the needle tip on the ground.
+        objectAltitude={0}
       />
     </div>
   )

@@ -28,7 +28,7 @@ npm run dev
 ## Stack
 
 - React 19 with the React Compiler, TypeScript and Vite
-- [`react-globe.gl`](https://github.com/vasturiano/react-globe.gl) for the globe
+- [`react-globe.gl`](https://github.com/vasturiano/react-globe.gl) for the globe, with [Three.js](https://threejs.org/) for the 3D pins
 - [`react-i18next`](https://react.i18next.com/) for translations
 - Plain CSS
 - [Zustand](https://zustand.docs.pmnd.rs/) for storing pins
