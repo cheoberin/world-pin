@@ -25,6 +25,11 @@ There is no application server: nginx only serves the static files. Any applicat
 - Run `npm audit` and `npm audit signatures` after changing dependencies.
 - Be careful with releases that are only a few days old.
 
-## Known gaps
+## HTTP headers
 
-- No Content Security Policy is set.
+The container sends these headers, set in `nginx/default.conf.template`:
+
+- `Content-Security-Policy`: allows only the app's own files. Styles also allow `'unsafe-inline'`, because the globe library adds its own. When a feature needs another source, add only that source.
+- `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `Strict-Transport-Security`.
+
+The Vite development and preview servers don't send them.

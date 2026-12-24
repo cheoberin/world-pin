@@ -4,6 +4,15 @@ server {
     index index.html;
     server_tokens off;
 
+    # An add_header inside a location would drop all of these for that location,
+    # so keep headers here.
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    # Browsers apply this only when the response arrives over HTTPS.
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
     location / {
         try_files $uri $uri/ =404;
     }

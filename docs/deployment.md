@@ -17,6 +17,7 @@ Then open `http://localhost:8080`.
 
 - **Port:** nginx listens on `PORT`, which defaults to `8080`.
 - **HTTPS:** terminate it in front of the container, for example with a load balancer on ECS. The container serves plain HTTP.
+- **Headers:** `nginx/default.conf.template` sets the security headers. See [Security](security.md).
 
 ## Updating the base images
 
