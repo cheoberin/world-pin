@@ -22,6 +22,23 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 - **Presentational pattern:** presentational components render what they receive as props. Containers and custom hooks own state and logic.
 - **Simplicity:** add abstractions only when a current need calls for them.
 
+## Component library (planned)
+
+Reusable components will live in `src/shared/ui/`, organized by Atomic Design. Neither the library nor Storybook exists yet.
+
+| Level | Contains | Examples | May import |
+| --- | --- | --- | --- |
+| `atoms/` | Single elements | Button, Input, Select | No other level |
+| `molecules/` | Small groups of atoms | Labeled field, button row | Atoms |
+| `organisms/` | Larger blocks | Modal, ConfirmDialog | Atoms and molecules |
+
+- Features use the library, never the reverse. Components that know about a feature stay in that feature.
+- Library components receive text, data and callbacks through props. They don't use stores or translations.
+- Each component keeps its styles and stories next to it.
+- There are no templates or pages levels, because the app has a single screen.
+
+Components are developed on their own in Storybook before they are used on a screen. Every presentational component has stories for its states.
+
 ## Features
 
 ### Globe (`src/features/globe/`)
