@@ -26,3 +26,11 @@
   border: 1px solid var(--border);
   border-radius: 5px;
 }
+
+.globe-pin {
+  height: 56px;
+}
+
+.globe-pin svg {
+  display: block;
+}

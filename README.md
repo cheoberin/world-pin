@@ -4,8 +4,8 @@ A 3D planet where you pin the places you have traveled to.
 
 ## Status
 
-- **Working:** a globe you can rotate and zoom, a space background, and an interface available in three languages.
-- **Planned:** adding, naming and removing pins, saved in the browser.
+- **Working:** a globe you can rotate and zoom, a space background, pins added by double-clicking the globe, each with a random color, and an interface available in three languages.
+- **Planned:** naming, removing and saving pins. For now, pins are lost on reload.
 
 The app runs entirely on the client. There is no backend, API or account.
 
@@ -31,7 +31,7 @@ npm run dev
 - [`react-globe.gl`](https://github.com/vasturiano/react-globe.gl) for the globe
 - [`react-i18next`](https://react.i18next.com/) for translations
 - Plain CSS
-- Zustand, planned for storing pins
+- [Zustand](https://zustand.docs.pmnd.rs/) for storing pins
 
 ## Project structure
 
@@ -40,6 +40,7 @@ src/
   features/
     globe/       the planet
     language/    language switcher
+    pins/        pin store and colors
   shared/
     i18n/        translation setup and locale files
   App.tsx        composes the features

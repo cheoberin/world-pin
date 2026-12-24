@@ -28,7 +28,15 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 
 - `Globe` renders `react-globe.gl` with the Earth and night sky textures from `public/textures/`.
 - `GlobeContainer` supplies the translated accessible label and the size.
+- The globe draws the `pins` it receives and reports double-clicked positions through `onPositionDoubleClick`. It knows nothing about how pins are stored; `App` connects the two features.
+- `createPinElement` builds the marker for each pin.
 - `useElementSize` tracks the container size, so the canvas resizes with the window.
+
+### Pins (`src/features/pins/`)
+
+- The Zustand store holds the pins in memory, so they are lost on reload. Saving them is planned for later.
+- `usePins` returns the pins and `addPin`.
+- `colors.ts` defines the available colors. Each new pin gets one at random.
 
 ### Language (`src/features/language/`)
 
