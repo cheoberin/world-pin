@@ -3,7 +3,10 @@ import { useElementSize } from '../hooks/useElementSize.ts'
 import { Globe } from './Globe.tsx'
 import type { ComponentProps } from 'react'
 
-type Props = Pick<ComponentProps<typeof Globe>, 'pins' | 'onPositionDoubleClick'>
+type Props = Pick<
+  ComponentProps<typeof Globe>,
+  'pins' | 'onPositionDoubleClick' | 'onPinClick'
+>
 
 export function GlobeContainer(props: Props) {
   const { t } = useTranslation()

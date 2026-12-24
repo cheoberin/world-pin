@@ -1,10 +1,10 @@
 import { Globe } from './features/globe'
 import { LanguageSwitcher } from './features/language'
-import { usePins } from './features/pins'
+import { PinNameDialog, usePins } from './features/pins'
 import './App.css'
 
 function App() {
-  const { pins, addPin } = usePins()
+  const { pins, addPin, editPin } = usePins()
 
   return (
     <>
@@ -13,7 +13,12 @@ function App() {
         <LanguageSwitcher />
       </header>
       <main className="main">
-        <Globe pins={pins} onPositionDoubleClick={addPin} />
+        <Globe
+          pins={pins}
+          onPositionDoubleClick={addPin}
+          onPinClick={editPin}
+        />
+        <PinNameDialog />
       </main>
     </>
   )

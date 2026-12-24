@@ -4,6 +4,14 @@ export const ptBR: Translation = {
   language: {
     label: 'Idioma',
   },
+  pins: {
+    dialog: {
+      title: 'Dê um nome ao pin',
+      nameLabel: 'Nome',
+      save: 'Salvar',
+      cancel: 'Cancelar',
+    },
+  },
   globe: {
     label: 'Globo interativo',
   },

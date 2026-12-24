@@ -10,9 +10,16 @@ type Props = {
   height: number
   pins: GlobePin[]
   onPositionDoubleClick: (position: { lat: number; lng: number }) => void
+  onPinClick: (id: number) => void
 }
 
-export function Globe({ width, height, pins, onPositionDoubleClick }: Props) {
+export function Globe({
+  width,
+  height,
+  pins,
+  onPositionDoubleClick,
+  onPinClick,
+}: Props) {
   const globeRef = useRef<GlobeMethods>(undefined)
 
   // react-globe.gl has no double-click event, so the position is computed here.
@@ -40,6 +47,7 @@ export function Globe({ width, height, pins, onPositionDoubleClick }: Props) {
         objectThreeObject={createPinObject}
         // Puts the needle tip on the ground.
         objectAltitude={0}
+        onObjectClick={(pin) => onPinClick((pin as GlobePin).id)}
       />
     </div>
   )

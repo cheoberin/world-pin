@@ -28,14 +28,15 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 
 - `Globe` renders `react-globe.gl` with the Earth and night sky textures from `public/textures/`.
 - `GlobeContainer` supplies the translated accessible label and the size.
-- The globe draws the `pins` it receives and reports double-clicked positions through `onPositionDoubleClick`. It knows nothing about how pins are stored; `App` connects the two features.
+- The globe draws the `pins` it receives and reports double-clicked positions through `onPositionDoubleClick` and clicked pins through `onPinClick`. It knows nothing about how pins are stored; `App` connects the two features.
 - `createPinObject` builds each pin as a 3D needle pin with Three.js.
 - `useElementSize` tracks the container size, so the canvas resizes with the window.
 
 ### Pins (`src/features/pins/`)
 
 - The Zustand store holds the pins in memory, so they are lost on reload. Saving them is planned for later.
-- `usePins` returns the pins and `addPin`.
+- `usePins` returns the pins, `addPin` and `editPin`.
+- `PinNameDialog` is the modal for naming the clicked pin, built on the native `<dialog>` element.
 - `colors.ts` defines the available colors. Each new pin gets one at random.
 
 ### Language (`src/features/language/`)

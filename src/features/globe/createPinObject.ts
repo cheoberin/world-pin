@@ -8,6 +8,7 @@ import {
 } from 'three'
 
 export type GlobePin = {
+  id: number
   lat: number
   lng: number
   color: string
