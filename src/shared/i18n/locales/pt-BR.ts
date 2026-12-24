@@ -10,6 +10,8 @@ export const ptBR: Translation = {
       nameLabel: 'Nome',
       save: 'Salvar',
       cancel: 'Cancelar',
+      delete: 'Excluir',
+      confirmDelete: 'Tem certeza de que quer excluir este pin?',
     },
   },
   globe: {

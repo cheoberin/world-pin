@@ -38,7 +38,7 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 - The Zustand store holds the pins and saves them in `localStorage` under `world-pin:pins`.
 - `readStoredPins` loads only well-formed pins from storage.
 - `usePins` returns the pins, `addPin` and `editPin`.
-- `PinNameDialog` is the modal for naming the clicked pin, built on the native `<dialog>` element.
+- `PinNameDialog` is the modal for naming or deleting the clicked pin, built on the native `<dialog>` element.
 - `colors.ts` defines the available colors. Each new pin gets one at random.
 
 ### Language (`src/features/language/`)

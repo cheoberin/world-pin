@@ -17,6 +17,7 @@ type PinsState = {
   addPin: (position: { lat: number; lng: number }) => void
   editPin: (id: number) => void
   renamePin: (id: number, name: string) => void
+  removePin: (id: number) => void
   stopEditing: () => void
 }
 
@@ -37,6 +38,8 @@ export const usePinsStore = create<PinsState>()(
         set(({ pins }) => ({
           pins: pins.map((pin) => (pin.id === id ? { ...pin, name } : pin)),
         })),
+      removePin: (id) =>
+        set(({ pins }) => ({ pins: pins.filter((pin) => pin.id !== id) })),
       stopEditing: () => set({ editingPinId: null }),
     }),
     {

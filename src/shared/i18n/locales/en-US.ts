@@ -8,6 +8,8 @@ export const enUS = {
       nameLabel: 'Name',
       save: 'Save',
       cancel: 'Cancel',
+      delete: 'Delete',
+      confirmDelete: 'Are you sure you want to delete this pin?',
     },
   },
   globe: {

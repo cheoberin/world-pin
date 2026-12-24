@@ -67,8 +67,26 @@
     cursor: pointer;
   }
 
+  .danger {
+    color: #fff;
+    background: #c62828;
+    border-color: #c62828;
+  }
+
+  /* Keeps Delete on the opposite side from Cancel and Save. */
+  .delete {
+    margin-right: auto;
+  }
+
+  .actions p {
+    width: 100%;
+    margin: 0;
+    color: var(--text-h);
+  }
+
   .actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
     margin-top: 16px;

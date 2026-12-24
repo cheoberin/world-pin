@@ -8,6 +8,7 @@ export function PinNameDialogContainer() {
     pins.find(({ id }) => id === editingPinId),
   )
   const renamePin = usePinsStore((state) => state.renamePin)
+  const removePin = usePinsStore((state) => state.removePin)
   const stopEditing = usePinsStore((state) => state.stopEditing)
 
   if (!pin) return null
@@ -18,9 +19,15 @@ export function PinNameDialogContainer() {
       nameLabel={t('pins.dialog.nameLabel')}
       saveLabel={t('pins.dialog.save')}
       cancelLabel={t('pins.dialog.cancel')}
+      deleteLabel={t('pins.dialog.delete')}
+      confirmDeleteMessage={t('pins.dialog.confirmDelete')}
       initialName={pin.name}
       onSave={(name) => {
         renamePin(pin.id, name)
+        stopEditing()
+      }}
+      onDelete={() => {
+        removePin(pin.id)
         stopEditing()
       }}
       onClose={stopEditing}

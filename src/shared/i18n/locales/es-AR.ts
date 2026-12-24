@@ -10,6 +10,8 @@ export const esAR: Translation = {
       nameLabel: 'Nombre',
       save: 'Guardar',
       cancel: 'Cancelar',
+      delete: 'Eliminar',
+      confirmDelete: '¿Seguro que querés eliminar este pin?',
     },
   },
   globe: {
