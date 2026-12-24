@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { Button } from '../../../shared/ui/atoms/Button.tsx'
+import { Input } from '../../../shared/ui/atoms/Input.tsx'
 
 type Props = {
   title: string
@@ -35,42 +37,34 @@ export function PinNameDialog(props: Props) {
         <h2>{props.title}</h2>
         <label>
           {props.nameLabel}
-          <input name="name" defaultValue={props.initialName} autoFocus />
+          <Input name="name" defaultValue={props.initialName} autoFocus />
         </label>
         {confirmingDelete ? (
           <div className="actions">
             <p role="alert">{props.confirmDeleteMessage}</p>
             {/* Focus starts on the safe choice. */}
-            <button
+            <Button
               key="keep"
-              type="button"
               autoFocus
               onClick={() => setConfirmingDelete(false)}
             >
               {props.cancelLabel}
-            </button>
-            <button
-              key="confirm"
-              type="button"
-              className="danger"
-              onClick={props.onDelete}
-            >
+            </Button>
+            <Button key="confirm" variant="danger" onClick={props.onDelete}>
               {props.deleteLabel}
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="actions">
-            <button
-              type="button"
-              className="danger delete"
+            <Button
+              variant="danger"
+              className="delete"
               onClick={() => setConfirmingDelete(true)}
             >
               {props.deleteLabel}
-            </button>
-            <button type="button" onClick={props.onClose}>
-              {props.cancelLabel}
-            </button>
-            <button type="submit">{props.saveLabel}</button>
+            </Button>
+            <Button onClick={props.onClose}>{props.cancelLabel}</Button>
+            <Button type="submit">{props.saveLabel}</Button>
           </div>
         )}
       </form>

@@ -22,9 +22,9 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 - **Presentational pattern:** presentational components render what they receive as props. Containers and custom hooks own state and logic.
 - **Simplicity:** add abstractions only when a current need calls for them.
 
-## Component library (planned)
+## Component library
 
-Reusable components will live in `src/shared/ui/`, organized by Atomic Design. The library doesn't exist yet.
+Reusable components live in `src/shared/ui/`, organized by Atomic Design. So far it has the `Button`, `Input` and `Select` atoms. There are no molecules or organisms yet.
 
 | Level | Contains | Examples | May import |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Reusable components will live in `src/shared/ui/`, organized by Atomic Design. T
 
 Components are developed on their own in Storybook before they are used on a screen. Every presentational component has stories for its states.
 
-Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `npm run storybook`. So far only `LanguageSwitcher` has stories.
+Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `npm run storybook`. The atoms and `LanguageSwitcher` have stories.
 
 ## Features
 

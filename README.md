@@ -45,6 +45,7 @@ src/
     pins/        pin store, colors and name dialog
   shared/
     i18n/        translation setup and locale files
+    ui/          component library: Button, Input and Select atoms
   App.tsx        composes the features
 public/
   textures/      Earth and night sky images

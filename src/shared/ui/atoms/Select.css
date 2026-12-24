@@ -1,0 +1,12 @@
+.select {
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}

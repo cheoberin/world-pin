@@ -1,3 +1,4 @@
+import { Select } from '../../../shared/ui/atoms/Select.tsx'
 import type { LanguageCode } from '../../../shared/i18n/languages.ts'
 
 type Props = {
@@ -9,8 +10,7 @@ type Props = {
 
 export function LanguageSwitcher({ label, value, options, onChange }: Props) {
   return (
-    <select
-      className="language-switcher"
+    <Select
       aria-label={label}
       value={value}
       onChange={(event) => onChange(event.target.value as LanguageCode)}
@@ -20,6 +20,6 @@ export function LanguageSwitcher({ label, value, options, onChange }: Props) {
           {name}
         </option>
       ))}
-    </select>
+    </Select>
   )
 }

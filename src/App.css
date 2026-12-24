@@ -18,15 +18,6 @@
   overflow: hidden;
 }
 
-.language-switcher {
-  padding: 4px 8px;
-  font: 16px var(--sans);
-  color: var(--text-h);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-}
-
 .pin-dialog {
   width: min(320px, calc(100% - 32px));
   padding: 20px;
@@ -46,31 +37,10 @@
     color: var(--text-h);
   }
 
-  input,
-  button {
-    font: inherit;
-    color: var(--text-h);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 6px 10px;
-  }
-
   input {
     display: block;
     width: 100%;
-    box-sizing: border-box;
     margin-top: 4px;
-  }
-
-  button {
-    cursor: pointer;
-  }
-
-  .danger {
-    color: #fff;
-    background: #c62828;
-    border-color: #c62828;
   }
 
   /* Keeps Delete on the opposite side from Cancel and Save. */
