@@ -25,6 +25,8 @@ const headRadius = 1.8
 const depth = 2
 const minTilt = 10
 const maxTilt = 25
+// Shrinks the whole pin, so that many of them can be told apart.
+const pinScale = 1 / 3
 
 // three.js builds these along the y axis. Rotating them lays the pin along z,
 // which the globe points away from the surface.
@@ -77,6 +79,7 @@ export function createPinObject(pin: object) {
   // Sinks the pin along its own axis, so it leans from where it enters.
   needlePin.children.forEach((part) => part.translateZ(-depth))
   tiltPin(needlePin, id)
+  needlePin.scale.setScalar(pinScale)
 
   // The globe sets the rotation of the returned object, so the lean is inside it.
   return new Group().add(needlePin)
