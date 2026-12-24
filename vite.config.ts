@@ -8,6 +8,9 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
+  server: {
+    port: 3000,
+  },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })
