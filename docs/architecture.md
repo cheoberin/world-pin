@@ -24,13 +24,13 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 
 ## Component library
 
-Reusable components live in `src/shared/ui/`, organized by Atomic Design. So far it has the `Button`, `Input` and `Select` atoms. There are no molecules or organisms yet.
+Reusable components live in `src/shared/ui/`, organized by Atomic Design. It has the `Button`, `Input` and `Select` atoms and the `Modal` and `ConfirmDialog` organisms. There are no molecules yet.
 
 | Level | Contains | Examples | May import |
 | --- | --- | --- | --- |
 | `atoms/` | Single elements | Button, Input, Select | No other level |
 | `molecules/` | Small groups of atoms | Labeled field, button row | Atoms |
-| `organisms/` | Larger blocks | Modal, ConfirmDialog | Atoms and molecules |
+| `organisms/` | Larger blocks | Modal, ConfirmDialog | Atoms, molecules and other organisms |
 
 - Features use the library, never the reverse. Components that know about a feature stay in that feature.
 - Library components receive text, data and callbacks through props. They don't use stores or translations.
@@ -39,7 +39,7 @@ Reusable components live in `src/shared/ui/`, organized by Atomic Design. So far
 
 Components are developed on their own in Storybook before they are used on a screen. Every presentational component has stories for its states.
 
-Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `npm run storybook`. The atoms and `LanguageSwitcher` have stories.
+Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `npm run storybook`. The library components and `LanguageSwitcher` have stories.
 
 ## Features
 
@@ -57,7 +57,7 @@ Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `np
 - The Zustand store holds the pins and saves them in `localStorage` under `world-pin:pins`.
 - `readStoredPins` loads only well-formed pins from storage.
 - `usePins` returns the pins, `addPin` and `editPin`.
-- `PinNameDialog` is the modal for naming or deleting the clicked pin, built on the native `<dialog>` element.
+- `PinNameDialog` is the modal for naming or deleting the clicked pin, built from the `Modal` and `ConfirmDialog` organisms.
 - `colors.ts` defines the available colors. Each new pin gets one at random.
 
 ### Language (`src/features/language/`)

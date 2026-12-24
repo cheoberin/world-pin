@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Button } from '../../../shared/ui/atoms/Button.tsx'
 import { Input } from '../../../shared/ui/atoms/Input.tsx'
+import { ConfirmDialog } from '../../../shared/ui/organisms/ConfirmDialog.tsx'
+import { Modal, ModalActions } from '../../../shared/ui/organisms/Modal.tsx'
 
 type Props = {
   title: string
@@ -17,13 +19,7 @@ type Props = {
 }
 
 export function PinNameDialog(props: Props) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
-
-  // Only showModal() blocks the page behind the dialog and closes it on Escape.
-  useEffect(() => {
-    dialogRef.current?.showModal()
-  }, [])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -32,30 +28,14 @@ export function PinNameDialog(props: Props) {
   }
 
   return (
-    <dialog ref={dialogRef} className="pin-dialog" onClose={props.onClose}>
-      <form onSubmit={handleSubmit}>
-        <h2>{props.title}</h2>
-        <label>
-          {props.nameLabel}
-          <Input name="name" defaultValue={props.initialName} autoFocus />
-        </label>
-        {confirmingDelete ? (
-          <div className="actions">
-            <p role="alert">{props.confirmDeleteMessage}</p>
-            {/* Focus starts on the safe choice. */}
-            <Button
-              key="keep"
-              autoFocus
-              onClick={() => setConfirmingDelete(false)}
-            >
-              {props.cancelLabel}
-            </Button>
-            <Button key="confirm" variant="danger" onClick={props.onDelete}>
-              {props.deleteLabel}
-            </Button>
-          </div>
-        ) : (
-          <div className="actions">
+    <>
+      <Modal title={props.title} onClose={props.onClose} className="pin-dialog">
+        <form onSubmit={handleSubmit}>
+          <label>
+            {props.nameLabel}
+            <Input name="name" defaultValue={props.initialName} />
+          </label>
+          <ModalActions>
             <Button
               variant="danger"
               className="delete"
@@ -65,9 +45,21 @@ export function PinNameDialog(props: Props) {
             </Button>
             <Button onClick={props.onClose}>{props.cancelLabel}</Button>
             <Button type="submit">{props.saveLabel}</Button>
-          </div>
-        )}
-      </form>
-    </dialog>
+          </ModalActions>
+        </form>
+      </Modal>
+
+      {/* Opens on top, so a name being typed is kept if deletion is cancelled.
+          It sits outside the first modal so closing it leaves that one open. */}
+      {confirmingDelete && (
+        <ConfirmDialog
+          message={props.confirmDeleteMessage}
+          confirmLabel={props.deleteLabel}
+          cancelLabel={props.cancelLabel}
+          onConfirm={props.onDelete}
+          onCancel={() => setConfirmingDelete(false)}
+        />
+      )}
+    </>
   )
 }
