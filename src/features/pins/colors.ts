@@ -14,6 +14,10 @@ const pinColors = [
   '#32cd32', // lime green
 ]
 
+export function isPinColor(value: unknown) {
+  return pinColors.includes(value as string)
+}
+
 export function randomPinColor() {
   return pinColors[Math.floor(Math.random() * pinColors.length)]
 }

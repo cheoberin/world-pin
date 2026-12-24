@@ -25,6 +25,12 @@ There is no application server: nginx only serves the static files. Any applicat
 - Run `npm audit` and `npm audit signatures` after changing dependencies.
 - Be careful with releases that are only a few days old.
 
+## Stored data
+
+Pins, including their locations and names, are saved unencrypted in `localStorage`. They are never sent anywhere.
+
+Anyone who can use the browser profile, malware on the device, browser extensions with access to the site and code running inside the app can read them. Other websites can't. Encryption with a user passphrase was considered and not adopted for now. Revisit this before storing anything more sensitive.
+
 ## HTTP headers
 
 The container sends these headers, set in `nginx/default.conf.template`:

@@ -1,7 +1,9 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import { randomPinColor } from './colors.ts'
+import { readStoredPins, toStoredPin } from './readStoredPins.ts'
 
-type Pin = {
+export type Pin = {
   id: number
   lat: number
   lng: number
@@ -18,20 +20,29 @@ type PinsState = {
   stopEditing: () => void
 }
 
-export const usePinsStore = create<PinsState>()((set) => ({
-  pins: [],
-  editingPinId: null,
-  addPin: ({ lat, lng }) =>
-    set(({ pins }) => ({
-      pins: [
-        ...pins,
-        { id: Date.now(), lat, lng, color: randomPinColor(), name: '' },
-      ],
-    })),
-  editPin: (editingPinId) => set({ editingPinId }),
-  renamePin: (id, name) =>
-    set(({ pins }) => ({
-      pins: pins.map((pin) => (pin.id === id ? { ...pin, name } : pin)),
-    })),
-  stopEditing: () => set({ editingPinId: null }),
-}))
+export const usePinsStore = create<PinsState>()(
+  persist(
+    (set) => ({
+      pins: [],
+      editingPinId: null,
+      addPin: ({ lat, lng }) =>
+        set(({ pins }) => ({
+          pins: [
+            ...pins,
+            { id: Date.now(), lat, lng, color: randomPinColor(), name: '' },
+          ],
+        })),
+      editPin: (editingPinId) => set({ editingPinId }),
+      renamePin: (id, name) =>
+        set(({ pins }) => ({
+          pins: pins.map((pin) => (pin.id === id ? { ...pin, name } : pin)),
+        })),
+      stopEditing: () => set({ editingPinId: null }),
+    }),
+    {
+      name: 'world-pin:pins',
+      partialize: ({ pins }) => ({ pins: pins.map(toStoredPin) }),
+      merge: (stored, state) => ({ ...state, pins: readStoredPins(stored) }),
+    },
+  ),
+)
