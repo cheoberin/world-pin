@@ -5,6 +5,7 @@ import {
   Mesh,
   MeshPhongMaterial,
   SphereGeometry,
+  Vector3,
 } from 'three'
 
 export type GlobePin = {
@@ -16,9 +17,13 @@ export type GlobePin = {
 
 // Sizes are in globe units (the globe has a radius of 100).
 const tipLength = 1.2
-const shaftLength = 5
+const shaftLength = 6
 const shaftRadius = 0.25
 const headRadius = 1.8
+// How much of the needle is stuck inside the globe.
+const depth = 2
+const minTilt = 10
+const maxTilt = 25
 
 // three.js builds these along the y axis. Rotating them lays the pin along z,
 // which the globe points away from the surface.
@@ -42,17 +47,36 @@ const metal = new MeshPhongMaterial({
   shininess: 90,
 })
 
+// Leans the pin like one pushed in by hand. Deriving the lean from the id keeps
+// it the same when the pin is redrawn, for example after being renamed.
+function tiltPin(pin: Group, id: number) {
+  const random = (seed: number) => Math.abs(Math.sin(seed) * 10000) % 1
+  const direction = random(id) * Math.PI * 2
+  const degrees = minTilt + random(id + 1) * (maxTilt - minTilt)
+
+  pin.rotateOnAxis(
+    new Vector3(Math.cos(direction), Math.sin(direction), 0),
+    (degrees * Math.PI) / 180,
+  )
+}
+
 export function createPinObject(pin: object) {
-  const { color } = pin as GlobePin
+  const { id, color } = pin as GlobePin
   const plastic = new MeshPhongMaterial({
     color,
     specular: '#888888',
     shininess: 70,
   })
 
-  return new Group().add(
+  const needlePin = new Group().add(
     new Mesh(tip, metal),
     new Mesh(shaft, metal),
     new Mesh(head, plastic),
   )
+  // Sinks the pin along its own axis, so it leans from where it enters.
+  needlePin.children.forEach((part) => part.translateZ(-depth))
+  tiltPin(needlePin, id)
+
+  // The globe sets the rotation of the returned object, so the lean is inside it.
+  return new Group().add(needlePin)
 }

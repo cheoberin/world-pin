@@ -45,7 +45,7 @@ export function Globe({
         backgroundColor="#000"
         objectsData={pins}
         objectThreeObject={createPinObject}
-        // Puts the needle tip on the ground.
+        // The pin model itself handles how deep the needle goes.
         objectAltitude={0}
         onObjectClick={(pin) => onPinClick((pin as GlobePin).id)}
       />
