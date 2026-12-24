@@ -5,7 +5,23 @@ export const esAR: Translation = {
     label: 'Idioma',
   },
   pins: {
+    colors: {
+      blue: 'Azul',
+      lightBlue: 'Celeste',
+      red: 'Rojo',
+      pink: 'Rosa',
+      yellow: 'Amarillo',
+      orange: 'Naranja',
+      green: 'Verde',
+      lightGreen: 'Verde claro',
+      white: 'Blanco',
+      black: 'Negro',
+      gray: 'Gris',
+      purple: 'Violeta',
+      limeGreen: 'Verde lima',
+    },
     dialog: {
+      color: 'Color del pin',
       title: 'Ponele un nombre al pin',
       nameLabel: 'Nombre',
       save: 'Guardar',

@@ -16,7 +16,7 @@ type PinsState = {
   editingPinId: number | null
   addPin: (position: { lat: number; lng: number }) => void
   editPin: (id: number) => void
-  renamePin: (id: number, name: string) => void
+  updatePin: (id: number, changes: Pick<Pin, 'name' | 'color'>) => void
   removePin: (id: number) => void
   stopEditing: () => void
 }
@@ -34,9 +34,12 @@ export const usePinsStore = create<PinsState>()(
           ],
         })),
       editPin: (editingPinId) => set({ editingPinId }),
-      renamePin: (id, name) =>
+      updatePin: (id, changes) =>
         set(({ pins }) => ({
-          pins: pins.map((pin) => (pin.id === id ? { ...pin, name } : pin)),
+          // Dropping the 3D model the globe attached makes it draw a new one.
+          pins: pins.map((pin) =>
+            pin.id === id ? toStoredPin({ ...pin, ...changes }) : pin,
+          ),
         })),
       removePin: (id) =>
         set(({ pins }) => ({ pins: pins.filter((pin) => pin.id !== id) })),

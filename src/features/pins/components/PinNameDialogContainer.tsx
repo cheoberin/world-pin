@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { pinColors } from '../colors.ts'
 import { usePinsStore } from '../store.ts'
 import { PinNameDialog } from './PinNameDialog.tsx'
 
@@ -7,7 +8,7 @@ export function PinNameDialogContainer() {
   const pin = usePinsStore(({ pins, editingPinId }) =>
     pins.find(({ id }) => id === editingPinId),
   )
-  const renamePin = usePinsStore((state) => state.renamePin)
+  const updatePin = usePinsStore((state) => state.updatePin)
   const removePin = usePinsStore((state) => state.removePin)
   const stopEditing = usePinsStore((state) => state.stopEditing)
 
@@ -22,8 +23,14 @@ export function PinNameDialogContainer() {
       deleteLabel={t('pins.dialog.delete')}
       confirmDeleteMessage={t('pins.dialog.confirmDelete')}
       initialName={pin.name}
-      onSave={(name) => {
-        renamePin(pin.id, name)
+      colorLabel={t('pins.dialog.color')}
+      initialColor={pin.color}
+      colors={pinColors.map(({ id, value }) => ({
+        value,
+        name: t(`pins.colors.${id}`),
+      }))}
+      onSave={(name, color) => {
+        updatePin(pin.id, { name, color })
         stopEditing()
       }}
       onDelete={() => {

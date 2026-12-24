@@ -3,7 +3,23 @@ export const enUS = {
     label: 'Language',
   },
   pins: {
+    colors: {
+      blue: 'Blue',
+      lightBlue: 'Light blue',
+      red: 'Red',
+      pink: 'Pink',
+      yellow: 'Yellow',
+      orange: 'Orange',
+      green: 'Green',
+      lightGreen: 'Light green',
+      white: 'White',
+      black: 'Black',
+      gray: 'Gray',
+      purple: 'Purple',
+      limeGreen: 'Lime green',
+    },
     dialog: {
+      color: 'Pin color',
       title: 'Name this pin',
       nameLabel: 'Name',
       save: 'Save',

@@ -1,0 +1,24 @@
+.color-swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &[aria-pressed='true'] {
+    outline: 2px solid var(--text-h);
+    outline-offset: 2px;
+  }
+
+  &:focus-visible {
+    outline: 2px dashed var(--text-h);
+    outline-offset: 2px;
+  }
+}

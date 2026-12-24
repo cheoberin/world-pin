@@ -24,7 +24,7 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 
 ## Component library
 
-Reusable components live in `src/shared/ui/`, organized by Atomic Design. It has the `Button`, `Input` and `Select` atoms and the `Modal` and `ConfirmDialog` organisms. There are no molecules yet.
+Reusable components live in `src/shared/ui/`, organized by Atomic Design. It has the `Button`, `Input` and `Select` atoms the `ColorSwatch` atom, the `ColorPicker` molecule and the `Modal` and `ConfirmDialog` organisms.
 
 | Level | Contains | Examples | May import |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `np
 - The Zustand store holds the pins and saves them in `localStorage` under `world-pin:pins`.
 - `readStoredPins` loads only well-formed pins from storage.
 - `usePins` returns the pins, `addPin` and `editPin`.
-- `PinNameDialog` is the modal for naming or deleting the clicked pin, built from the `Modal` and `ConfirmDialog` organisms.
+- `PinNameDialog` is the modal for naming, recoloring or deleting the clicked pin, built from the `Modal` and `ConfirmDialog` organisms.
 - `colors.ts` defines the available colors. Each new pin gets one at random.
 
 ### Language (`src/features/language/`)
