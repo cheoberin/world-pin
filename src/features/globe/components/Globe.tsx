@@ -5,11 +5,14 @@ import type { GlobeMethods } from 'react-globe.gl'
 import { createPinLabel } from '../createPinLabel.ts'
 import { createPinObject } from '../createPinObject.ts'
 import type { GlobePin } from '../createPinObject.ts'
+import type { Border } from '../hooks/useBorders.ts'
 
 type Props = {
   width: number
   height: number
   pins: GlobePin[]
+  borders: Border[]
+  onAltitudeChange: (altitude: number) => void
   onPositionDoubleClick: (position: { lat: number; lng: number }) => void
   onPinClick: (id: number) => void
 }
@@ -18,6 +21,8 @@ export function Globe({
   width,
   height,
   pins,
+  borders,
+  onAltitudeChange,
   onPositionDoubleClick,
   onPinClick,
 }: Props) {
@@ -44,6 +49,21 @@ export function Globe({
         backgroundImageUrl="/textures/night-sky.png"
         // Shown while the sky texture loads.
         backgroundColor="#000"
+        onZoom={({ altitude }) => onAltitudeChange(altitude)}
+        pathsData={borders}
+        pathPoints="points"
+        pathPointLat={(point: Border['points'][number]) => point[1]}
+        pathPointLng={(point: Border['points'][number]) => point[0]}
+        // Slightly above the surface, so the lines don't flicker into it.
+        pathPointAlt={0.002}
+        pathColor={(border: object) =>
+          (border as Border).kind === 'country'
+            ? 'rgba(255, 255, 255, 0.7)'
+            : 'rgba(255, 255, 255, 0.35)'
+        }
+        pathTransitionDuration={0}
+        // Borders are only drawn: they never take hovers or clicks from pins.
+        pointerEventsFilter={(_, data) => !data || !('points' in data)}
         objectsData={pins}
         objectThreeObject={createPinObject}
         objectLabel={createPinLabel}

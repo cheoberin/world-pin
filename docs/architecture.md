@@ -50,6 +50,8 @@ Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `np
 - The globe draws the `pins` it receives and reports double-clicked positions through `onPositionDoubleClick` and clicked pins through `onPinClick`. It knows nothing about how pins are stored; `App` connects the two features.
 - `createPinLabel` builds the hover tooltip with the pin name as plain text.
 - `createPinObject` builds each pin as a 3D needle pin with Three.js. The needle is partly sunk into the globe and leans by a small angle derived from the pin id.
+- `useBorders` loads the border lines from `public/borders/`. Country borders load at start. State and province borders for Argentina, Brazil and the USA load the first time the camera goes below an altitude of 1.5 globe radii.
+- The border data comes from [Natural Earth](https://www.naturalearthdata.com/) 5.1.2 (public domain). `node scripts/build-borders.mjs` downloads it, verifies its checksums, simplifies it and writes `public/borders/`. Natural Earth draws disputed borders according to who controls the territory.
 - `useElementSize` tracks the container size, so the canvas resizes with the window.
 
 ### Pins (`src/features/pins/`)
