@@ -6,6 +6,18 @@
   border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s,
+    filter 0.15s;
+
+  &:hover:not(:disabled) {
+    border-color: var(--text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
 
   &:disabled {
     opacity: 0.5;
@@ -17,4 +29,9 @@
   color: #fff;
   background: #c62828;
   border-color: #c62828;
+
+  /* Stays red instead of taking the default hover border. */
+  &:hover:not(:disabled) {
+    border-color: #ff8a80;
+  }
 }
