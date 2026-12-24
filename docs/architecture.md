@@ -24,7 +24,7 @@ Import a feature from outside only through its `index.ts`. Create subfolders onl
 
 ## Component library (planned)
 
-Reusable components will live in `src/shared/ui/`, organized by Atomic Design. Neither the library nor Storybook exists yet.
+Reusable components will live in `src/shared/ui/`, organized by Atomic Design. The library doesn't exist yet.
 
 | Level | Contains | Examples | May import |
 | --- | --- | --- | --- |
@@ -38,6 +38,8 @@ Reusable components will live in `src/shared/ui/`, organized by Atomic Design. N
 - There are no templates or pages levels, because the app has a single screen.
 
 Components are developed on their own in Storybook before they are used on a screen. Every presentational component has stories for its states.
+
+Storybook is set up in `.storybook/`, with telemetry turned off. Run it with `npm run storybook`. So far only `LanguageSwitcher` has stories.
 
 ## Features
 

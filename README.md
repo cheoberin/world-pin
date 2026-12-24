@@ -23,12 +23,15 @@ npm run dev
 | `npm run build` | Type-check and build for production |
 | `npm run lint` | Run ESLint |
 | `npm run preview` | Serve the production build |
+| `npm run storybook` | Develop components at `http://localhost:6006` |
+| `npm run build-storybook` | Build Storybook as static files |
 
 ## Stack
 
 - React 19 with the React Compiler, TypeScript and Vite
 - [`react-globe.gl`](https://github.com/vasturiano/react-globe.gl) for the globe, with [Three.js](https://threejs.org/) for the 3D pins
 - [`react-i18next`](https://react.i18next.com/) for translations
+- [Storybook](https://storybook.js.org/) for developing components
 - Plain CSS
 - [Zustand](https://zustand.docs.pmnd.rs/) for storing pins
 
